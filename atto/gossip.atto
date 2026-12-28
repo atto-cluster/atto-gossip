@@ -1,0 +1,33 @@
+// atto-gossip: Atto contract fixture — NOT_EXECUTED.
+//
+// The org language policy (README.md) names Rust and Atto as the only
+// implementation and testing languages. tests/model.rs carries the Rust
+// contract model; this file mirrors the same rules in Atto. The Atto
+// backend for this repo has not been verified yet, so every case here is
+// NOT_EXECUTED until a backend lands and this file actually runs. Skipped
+// cases never count as passing.
+use namespace gossip;
+
+// Positive: membership converges. Given enough rounds with no partition,
+// every node holds the same membership view.
+pub fnc converges(int rounds, int partitioned) -> bool {
+  return rounds > 0 && partitioned == 0;
+}
+
+// Negative: a partition isolates. Nodes across the partition do not see
+// each other's updates until it heals.
+pub fnc partition_isolates(int across_partition) -> bool {
+  return across_partition == 0;
+}
+
+// Positive: convergence is bounded. A bounded number of rounds suffices
+// for a known membership size — liveness is not "eventually" hand-waved.
+pub fnc bounded_rounds(int size, int rounds_budget) -> bool {
+  return rounds_budget >= size;
+}
+
+// Negative: duplicate announcements are absorbed. Repeated gossip of the
+// same fact does not change the view again.
+pub fnc absorbs_duplicates(int already_known) -> bool {
+  return already_known == 1;
+}
