@@ -3,3 +3,6 @@ name = "atto-gossip"
 version = "0.1.0"
 edition = "2021"
 publish = false
+
+[dependencies]
+atto-discovery = { git = "https://github.com/atto-cluster/atto-discovery.git", rev = "328c42cb1cb3051d3f43f51cc9373cd8471a8626" }
